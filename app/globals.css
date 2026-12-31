@@ -75,6 +75,8 @@ button {
   margin: 0;
 }
 
+/* Year numbers */
+
 .year-display {
   position: relative;
   display: flex;
@@ -90,7 +92,6 @@ button {
     0 8px 0 #f7d8e8,
     0 14px 25px #d9a6c477;
   z-index: 2;
-  overflow: visible;
 }
 
 .year-static {
@@ -109,7 +110,8 @@ button {
 
 .digit-seven {
   position: absolute;
-  left: calc(100% - 3px);
+  left: auto;
+  right: 0;
   opacity: 0;
   transform: translateY(-100px);
 }
@@ -208,94 +210,66 @@ button {
 
 .firework {
   position: absolute;
-  width: 145px;
-  height: 145px;
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
   opacity: 0;
   background: repeating-conic-gradient(
     from 0deg,
-    #ff287f 0deg 4deg,
-    transparent 4deg 22deg
-  );
-  mask-image: radial-gradient(
-    circle,
-    transparent 0 5%,
-    black 9% 70%,
-    transparent 75%
+    #e987b3 0deg 2deg,
+    transparent 2deg 29deg
   );
   filter:
-    drop-shadow(0 0 9px #ff287f)
-    drop-shadow(0 0 22px #ff287f);
+    drop-shadow(0 0 4px #e987b3)
+    drop-shadow(0 0 10px #e987b3);
 }
 
 .firework-one {
-  top: 12%;
-  left: 8%;
+  top: 15%;
+  left: 10%;
 }
 
 .firework-two {
-  top: 20%;
-  right: 8%;
+  top: 23%;
+  right: 10%;
   background: repeating-conic-gradient(
     from 10deg,
-    #a83cff 0deg 4deg,
-    transparent 4deg 22deg
+    #c69cda 0deg 2deg,
+    transparent 2deg 29deg
   );
-  filter:
-    drop-shadow(0 0 10px #a83cff)
-    drop-shadow(0 0 24px #a83cff);
+  filter: drop-shadow(0 0 7px #c69cda);
 }
 
 .firework-three {
   top: 48%;
-  left: 10%;
+  left: 12%;
   background: repeating-conic-gradient(
     from 5deg,
-    #ffc12f 0deg 4deg,
-    transparent 4deg 22deg
+    #e9bd78 0deg 2deg,
+    transparent 2deg 29deg
   );
-  filter:
-    drop-shadow(0 0 10px #ffc12f)
-    drop-shadow(0 0 24px #ffc12f);
+  filter: drop-shadow(0 0 7px #e9bd78);
 }
 
 .firework-four {
   top: 45%;
-  right: 9%;
+  right: 12%;
   background: repeating-conic-gradient(
     from 5deg,
-    #ff4fa3 0deg 4deg,
-    transparent 4deg 22deg
+    #e987b3 0deg 2deg,
+    transparent 2deg 29deg
   );
-  filter:
-    drop-shadow(0 0 10px #ff4fa3)
-    drop-shadow(0 0 24px #ff4fa3);
+  filter: drop-shadow(0 0 7px #e987b3);
 }
 
 .firework-five {
-  top: 30%;
+  top: 32%;
   left: 43%;
-  background: repeating-conic-gradient(
-    from 5deg,
-    #ffdf76 0deg 4deg,
-    transparent 4deg 22deg
-  );
-  filter:
-    drop-shadow(0 0 10px #ffdf76)
-    drop-shadow(0 0 24px #ffdf76);
 }
 
 .firework-six {
   top: 65%;
   right: 38%;
-  background: repeating-conic-gradient(
-    from 5deg,
-    #c36aff 0deg 4deg,
-    transparent 4deg 22deg
-  );
-  filter:
-    drop-shadow(0 0 10px #c36aff)
-    drop-shadow(0 0 24px #c36aff);
 }
 
 .year-screen:has(.celebration-text) .firework {
@@ -325,17 +299,17 @@ button {
 @keyframes fireworkBurst {
   0% {
     opacity: 0;
-    transform: scale(.1) rotate(0deg);
+    transform: scale(.15) rotate(0deg);
   }
-  15% {
-    opacity: 1;
+  20% {
+    opacity: .95;
   }
-  55% {
-    opacity: 1;
+  65% {
+    opacity: .8;
   }
   100% {
     opacity: 0;
-    transform: scale(2.5) rotate(45deg);
+    transform: scale(1.8) rotate(25deg);
   }
 }
 

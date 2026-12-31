@@ -15,6 +15,8 @@ import {
 type Phase = "ready" | "celebrating" | "finished";
 type Page = "year" | "letter" | "tarot";
 
+const CARDS_PER_PAGE = 12;
+
 const letterParagraphs = [
   "ในที่สุดเราก็เดินทางมาถึงปี 2027 กันแล้วนะ ไม่รู้ว่าปีที่ผ่านมา คุณต้องเจอกับเรื่องราวอะไรมาบ้าง มีทั้งวันที่มีความสุข วันที่เหนื่อย วันที่ยิ้มได้ และวันที่อาจจะอยากหยุดพักบ้าง แต่ไม่ว่าจะเป็นวันแบบไหน อยากบอกว่าคุณเก่งมาก ๆ ที่ผ่านมันมาได้จนถึงวันนี้",
   "สำหรับปีใหม่นี้ ขอให้คุณได้พบเจอแต่เรื่องราวดี ๆ ขอให้สิ่งที่ตั้งใจค่อย ๆ สำเร็จ ขอให้มีความสุขกับเรื่องเล็ก ๆ ในทุกวัน และขอให้มีรอยยิ้มเกิดขึ้นบ่อยกว่าปีที่ผ่านมา",
@@ -39,6 +41,7 @@ export default function Home() {
   const [revealed, setRevealed] = useState(false);
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
+  const [deckPage, setDeckPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [copied, setCopied] = useState(false);
@@ -113,6 +116,19 @@ export default function Home() {
     });
   }, [deck, category, search]);
 
+  const totalDeckPages = Math.ceil(
+    filteredCards.length / CARDS_PER_PAGE
+  );
+
+  const paginatedCards = filteredCards.slice(
+    (deckPage - 1) * CARDS_PER_PAGE,
+    deckPage * CARDS_PER_PAGE
+  );
+
+  useEffect(() => {
+    setDeckPage(1);
+  }, [category, search]);
+
   const selectedCards = selected
     .map((id) => deck.find((card) => card.id === id))
     .filter((card): card is TarotCard => Boolean(card));
@@ -122,6 +138,7 @@ export default function Home() {
     setRevealed(false);
     setCategory("all");
     setSearch("");
+    setDeckPage(1);
     setPage("tarot");
   }
 
@@ -143,6 +160,12 @@ export default function Home() {
     setRevealed(false);
     setCategory("all");
     setSearch("");
+    setDeckPage(1);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function changeDeckPage(nextPage: number) {
+    setDeckPage(nextPage);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -368,7 +391,9 @@ export default function Home() {
                   : `แสดง ${filteredCards.length} ใบ จากทั้งหมด ${deck.length} ใบ`}
               </div>
 
-              {loading && <div className="loading-message">กำลังเตรียมไพ่ ♡</div>}
+              {loading && (
+                <div className="loading-message">กำลังเตรียมไพ่ ♡</div>
+              )}
 
               {loadError && (
                 <div className="error-message">
@@ -383,39 +408,122 @@ export default function Home() {
               )}
 
               {!loading && !loadError && (
-                <div className="full-deck">
-                  {filteredCards.map((card) => {
-                    const selectedIndex = selected.indexOf(card.id);
-                    const isSelected = selectedIndex !== -1;
+                <>
+                  {filteredCards.length === 0 ? (
+                    <div className="loading-message">
+                      ไม่พบไพ่ที่ค้นหา ลองเปลี่ยนคำค้นหาดูนะ ♡
+                    </div>
+                  ) : (
+                    <>
+                      <div className="full-deck">
+                        {paginatedCards.map((card) => {
+                          const selectedIndex = selected.indexOf(card.id);
+                          const isSelected = selectedIndex !== -1;
 
-                    return (
-                      <button
-                        key={card.id}
-                        className={`deck-card ${
-                          isSelected ? "selected" : ""
-                        }`}
-                        onClick={() => toggleCard(card.id)}
-                        disabled={!isSelected && selected.length >= 3}
-                        aria-pressed={isSelected}
-                      >
-                        <span className="deck-image-wrap">
-                          <img
-                            src={card.image}
-                            alt={`${card.name} - ${card.thai}`}
-                            loading="lazy"
-                          />
-                          {isSelected && (
-                            <span className="selection-badge">
-                              {selectedIndex + 1}
-                            </span>
-                          )}
-                        </span>
-                        <span className="deck-card-name">{card.name}</span>
-                        <span className="deck-card-thai">{card.thai}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                          return (
+                            <button
+                              key={card.id}
+                              className={`deck-card ${
+                                isSelected ? "selected" : ""
+                              }`}
+                              onClick={() => toggleCard(card.id)}
+                              disabled={!isSelected && selected.length >= 3}
+                              aria-pressed={isSelected}
+                            >
+                              <span className="deck-image-wrap">
+                                <img
+                                  src={card.image}
+                                  alt={`${card.name} - ${card.thai}`}
+                                  loading="lazy"
+                                />
+                                {isSelected && (
+                                  <span className="selection-badge">
+                                    {selectedIndex + 1}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="deck-card-name">
+                                {card.name}
+                              </span>
+                              <span className="deck-card-thai">
+                                {card.thai}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {totalDeckPages > 1 && (
+                        <div
+                          className="deck-pagination"
+                          style={{
+                            display: "flex",
+                            justifyContent: "center",
+                            alignItems: "center",
+                            gap: "12px",
+                            flexWrap: "wrap",
+                            margin: "24px auto",
+                            width: "100%",
+                          }}
+                        >
+                          <button
+                            className="page-button"
+                            disabled={deckPage === 1}
+                            onClick={() => changeDeckPage(deckPage - 1)}
+                            style={{
+                              border: "1px solid #e8c8dc",
+                              background: "#fff7fb",
+                              color: "#a65c83",
+                              borderRadius: "30px",
+                              padding: "11px 16px",
+                              fontSize: "13px",
+                              fontWeight: 600,
+                              cursor: deckPage === 1 ? "not-allowed" : "pointer",
+                              opacity: deckPage === 1 ? 0.4 : 1,
+                            }}
+                          >
+                            ← ก่อนหน้า
+                          </button>
+
+                          <span
+                            className="page-indicator"
+                            style={{
+                              color: "#98617e",
+                              fontSize: "13px",
+                              fontWeight: 600,
+                              whiteSpace: "nowrap",
+                            }}
+                          >
+                            หน้า {deckPage} / {totalDeckPages}
+                          </span>
+
+                          <button
+                            className="page-button"
+                            disabled={deckPage === totalDeckPages}
+                            onClick={() => changeDeckPage(deckPage + 1)}
+                            style={{
+                              border: "1px solid #e8c8dc",
+                              background: "#fff7fb",
+                              color: "#a65c83",
+                              borderRadius: "30px",
+                              padding: "11px 16px",
+                              fontSize: "13px",
+                              fontWeight: 600,
+                              cursor:
+                                deckPage === totalDeckPages
+                                  ? "not-allowed"
+                                  : "pointer",
+                              opacity:
+                                deckPage === totalDeckPages ? 0.4 : 1,
+                            }}
+                          >
+                            หน้าถัดไป →
+                          </button>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
               )}
 
               <div className="selection-footer">

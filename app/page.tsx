@@ -30,7 +30,9 @@ export default function Home() {
     <main className="app">
       {page === "year" ? (
         <section className="year-screen">
-          <div className="top-label">A NEW YEAR MESSAGE FROM PAO</div>
+          <div className="top-label">
+            A NEW YEAR MESSAGE FROM PAO
+          </div>
 
           <div className="welcome-text">
             <h1>ถึงคนรอบตัวของเปา ♡</h1>
@@ -80,14 +82,20 @@ export default function Home() {
               <span className="firework firework-two" />
               <span className="firework firework-three" />
               <span className="firework firework-four" />
+              <span className="firework firework-five" />
+              <span className="firework firework-six" />
             </div>
           )}
 
-          <div className="bottom-label">A FRESH START · 2027</div>
+          <div className="bottom-label">
+            A FRESH START · 2027
+          </div>
         </section>
       ) : (
         <section className="letter-screen">
-          <div className="letter-top">A SPECIAL LETTER FROM PAO</div>
+          <div className="letter-top">
+            A SPECIAL LETTER FROM PAO
+          </div>
 
           <article className="letter-card">
             <div className="letter-date">NEW YEAR · 2027</div>
@@ -146,7 +154,9 @@ export default function Home() {
             ← กลับหน้าแรก
           </button>
 
-          <div className="bottom-label">MADE WITH LOVE · PAO</div>
+          <div className="bottom-label">
+            MADE WITH LOVE · PAO
+          </div>
         </section>
       )}
     </main>

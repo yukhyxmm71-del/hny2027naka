@@ -20,12 +20,6 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, [phase]);
 
-  const openNewYear = () => {
-    if (phase === "ready") {
-      setPhase("celebrating");
-    }
-  };
-
   return (
     <main className="app">
       {page === "year" ? (
@@ -56,7 +50,10 @@ export default function Home() {
           </div>
 
           {phase === "ready" && (
-            <button className="main-button" onClick={openNewYear}>
+            <button
+              className="main-button"
+              onClick={() => setPhase("celebrating")}
+            >
               ก้าวสู่ปีใหม่ ♡
             </button>
           )}

@@ -13,8 +13,8 @@ import {
   getPositionReading,
 } from "./tarot-data";
 
-type Phase = "ready" | "celebrating" | "finished";
-type Page = "year" | "letter" | "tarot";
+type Phase = "ready" | "celebrating";
+type Page = "year" | "letter" | "tarot" | "ending";
 
 const letterParagraphs = [
   "ในที่สุดเราก็เดินทางมาถึงปี 2027 กันแล้วนะ ไม่รู้ว่าปีที่ผ่านมา คุณต้องเจอกับเรื่องราวอะไรมาบ้าง มีทั้งวันที่มีความสุข วันที่เหนื่อย วันที่ยิ้มได้ และวันที่อาจจะอยากหยุดพักบ้าง แต่ไม่ว่าจะเป็นวันแบบไหน อยากบอกว่าคุณเก่งมาก ๆ ที่ผ่านมันมาได้จนถึงวันนี้",
@@ -33,16 +33,6 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (phase !== "celebrating") return;
-
-    const timer = setTimeout(() => {
-      setPhase("finished");
-    }, 4400);
-
-    return () => clearTimeout(timer);
-  }, [phase]);
 
   useEffect(() => {
     let active = true;
@@ -141,13 +131,6 @@ export default function Home() {
     });
   }
 
-  function newReading() {
-    setSelected([]);
-    setRevealed(false);
-    setSearch("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
   async function copyReading() {
     const content = selectedCards
       .map((card, index) => {
@@ -176,6 +159,7 @@ export default function Home() {
 
   return (
     <main className="app">
+      {/* หน้าแรก */}
       {page === "year" && (
         <section className="year-screen">
           <div className="top-label">
@@ -201,8 +185,7 @@ export default function Home() {
 
           <div className="year-caption">
             {phase === "ready" && "A YEAR TO REMEMBER"}
-            {phase === "celebrating" && "A NEW BEGINNING"}
-            {phase === "finished" && "HELLO, 2027"}
+            {phase === "celebrating" && "HELLO, 2027"}
           </div>
 
           {phase === "ready" && (
@@ -215,18 +198,24 @@ export default function Home() {
           )}
 
           {phase === "celebrating" && (
-            <div className="celebration-text">
-              Welcome to 2027
-            </div>
-          )}
+            <>
+              <div className="celebration-text">
+                Welcome to 2027
+              </div>
 
-          {(phase === "celebrating" || phase === "finished") && (
-            <button
-              className="main-button year-next-button"
-              onClick={() => setPage("letter")}
-            >
-              ไปต่อ →
-            </button>
+              <button
+                className="main-button year-next-button"
+                onClick={() => {
+                  setPage("letter");
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
+                }}
+              >
+                ไปต่อ →
+              </button>
+            </>
           )}
 
           {phase === "celebrating" && (
@@ -253,6 +242,7 @@ export default function Home() {
         </section>
       )}
 
+      {/* หน้าจดหมาย */}
       {page === "letter" && (
         <section className="letter-screen">
           <div className="letter-top">
@@ -260,10 +250,14 @@ export default function Home() {
           </div>
 
           <article className="letter-card">
-            <div className="letter-date">NEW YEAR · 2027</div>
+            <div className="letter-date">
+              NEW YEAR · 2027
+            </div>
+
             <h1 className="letter-title">
               Happy New Year 2027
             </h1>
+
             <div className="letter-line" />
 
             <h2 className="letter-greeting">
@@ -299,23 +293,13 @@ export default function Home() {
             ไปเปิดไพ่ทาโรต์ →
           </button>
 
-          <button
-            className="back-button"
-            onClick={() => {
-              setPage("year");
-              setPhase("ready");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          >
-            ← กลับหน้าแรก
-          </button>
-
           <div className="bottom-label">
             MADE WITH LOVE · PAO
           </div>
         </section>
       )}
 
+      {/* หน้าเลือกไพ่และคำทำนาย */}
       {page === "tarot" && (
         <section className="tarot-screen">
           <div className="tarot-top">
@@ -326,7 +310,9 @@ export default function Home() {
             <div className="tarot-eyebrow">
               YOUR PERSONAL READING
             </div>
+
             <h1>Tarot Reading 2027</h1>
+
             <p>
               เลือกไพ่ที่รู้สึกถูกใจ 3 ใบ
               <br />
@@ -338,7 +324,9 @@ export default function Home() {
             <>
               <div className="tarot-instruction">
                 <span className="tarot-star">✧</span>
+
                 <h2>เลือกไพ่ 3 ใบจากทั้งหมด 15 ใบ</h2>
+
                 <p>
                   เราคัดเลือกไพ่ที่เกี่ยวกับความรัก การเงิน
                   โชคลาภ และเรื่องราวในชีวิตมาให้แล้ว
@@ -363,10 +351,13 @@ export default function Home() {
                       <span className="slot-number">
                         {index + 1}
                       </span>
+
                       <span className="slot-icon">
                         {position.icon}
                       </span>
+
                       <strong>{position.title}</strong>
+
                       <small>
                         {card ? card.thai : "ยังไม่ได้เลือกไพ่"}
                       </small>
@@ -388,7 +379,7 @@ export default function Home() {
               <div className="deck-count">
                 {loading
                   ? "กำลังโหลดไพ่..."
-                  : `ไพ่ที่เลือกไว้ ${filteredCards.length} ใบ`}
+                  : `ไพ่ทั้งหมด ${filteredCards.length} ใบ`}
               </div>
 
               {loading && (
@@ -400,6 +391,7 @@ export default function Home() {
               {loadError && (
                 <div className="error-message">
                   <p>{loadError}</p>
+
                   <button
                     className="back-button"
                     onClick={() => window.location.reload()}
@@ -464,6 +456,7 @@ export default function Home() {
 
               <div className="selection-footer">
                 <p>เลือกแล้ว {selected.length} / 3 ใบ</p>
+
                 <button
                   className="main-button"
                   disabled={selected.length !== 3}
@@ -499,10 +492,12 @@ export default function Home() {
                   >
                     <div className="reading-position">
                       <span>{position.icon}</span>
+
                       <div>
                         <small>
                           ตำแหน่งที่ {index + 1}
                         </small>
+
                         <h2>{position.title}</h2>
                         <p>{position.subtitle}</p>
                       </div>
@@ -519,9 +514,11 @@ export default function Home() {
                         <div className="reading-name">
                           {card.name}
                         </div>
+
                         <div className="reading-thai">
                           {card.thai}
                         </div>
+
                         <div className="reading-suit">
                           {card.suitThai}
                         </div>
@@ -531,11 +528,13 @@ export default function Home() {
                     <div className="reading-divider" />
 
                     <h3>ความหมายดั้งเดิมของไพ่</h3>
+
                     <p className="original-meaning">
                       {card.upright}
                     </p>
 
                     <h3>คำทำนายในตำแหน่งนี้</h3>
+
                     <p>
                       {getPositionReading(card, index)}
                     </p>
@@ -587,26 +586,83 @@ export default function Home() {
               </button>
 
               <button
-                className="back-button tarot-again"
-                onClick={newReading}
+                className="main-button tarot-finish"
+                onClick={() => {
+                  setPage("ending");
+                  window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                  });
+                }}
               >
-                เลือกไพ่ชุดใหม่ ↻
+                ไปเติมพลังกันต่อ ✨
               </button>
             </div>
           )}
 
-          <button
-            className="back-button tarot-back"
-            onClick={() => {
-              setPage("letter");
-              window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-          >
-            ← กลับไปอ่านจดหมาย
-          </button>
-
           <div className="bottom-label">
             WITH LOVE · PAO
+          </div>
+        </section>
+      )}
+
+      {/* หน้าสุดท้าย เติมพลัง */}
+      {page === "ending" && (
+        <section className="ending-screen">
+          <div className="ending-decoration ending-star-one">✦</div>
+          <div className="ending-decoration ending-star-two">✧</div>
+          <div className="ending-decoration ending-star-three">♡</div>
+          <div className="ending-decoration ending-star-four">✧</div>
+
+          <div className="ending-content">
+            <div className="ending-eyebrow">
+              A NEW CHAPTER BEGINS
+            </div>
+
+            <div className="ending-icon">
+              ✨
+            </div>
+
+            <h1>
+              READY FOR
+              <br />
+              <span>2027?</span>
+            </h1>
+
+            <div className="ending-line" />
+
+            <h2>
+              เติมพลังให้เต็ม
+              <br />
+              แล้วไปลุยกันต่อ!
+            </h2>
+
+            <p>
+              ปีใหม่เริ่มต้นแล้ว ขอให้คุณพกความกล้า
+              ความหวัง และความฝันไปด้วยกันนะ
+            </p>
+
+            <p>
+              ไม่ว่าปีนี้จะมีเรื่องอะไรเข้ามา
+              ขอให้คุณพร้อมรับมือ เติบโต
+              และสนุกกับทุกช่วงเวลาของชีวิต
+              อย่าลืมเชื่อมั่นในตัวเอง
+              และอย่าหยุดเดินตามสิ่งที่ตั้งใจไว้
+            </p>
+
+            <div className="ending-divider" />
+
+            <div className="ending-final">
+              ปี 2027 ลุยให้สุดไปเลย! ♡
+            </div>
+
+            <div className="ending-signature">
+              With love, Pao
+            </div>
+          </div>
+
+          <div className="bottom-label">
+            A BRAND NEW CHAPTER · 2027
           </div>
         </section>
       )}

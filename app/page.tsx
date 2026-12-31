@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -213,8 +214,11 @@ export default function Home() {
             <div className="celebration-text">Welcome to 2027</div>
           )}
 
-          {phase === "finished" && (
-            <button className="main-button" onClick={() => setPage("letter")}>
+          {(phase === "celebrating" || phase === "finished") && (
+            <button
+              className="main-button year-next-button"
+              onClick={() => setPage("letter")}
+            >
               ไปต่อ →
             </button>
           )}

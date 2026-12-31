@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap');
 
 * {
@@ -132,13 +133,11 @@ button:disabled {
   transform: translateY(-110%);
 }
 
-.year-display.celebrating .digit-six,
-.year-display.finished .digit-six {
+.year-display.celebrating .digit-six {
   animation: sixOut 1.65s cubic-bezier(.55, 0, .8, .35) forwards;
 }
 
-.year-display.celebrating .digit-seven,
-.year-display.finished .digit-seven {
+.year-display.celebrating .digit-seven {
   animation: sevenIn 1.65s cubic-bezier(.2, .75, .25, 1) forwards;
 }
 
@@ -162,7 +161,7 @@ button:disabled {
   color: #bd83a5;
   margin-top: 15px;
   min-height: 20px;
-  z-index: 2;
+  z-index: 5;
 }
 
 .main-button,
@@ -196,6 +195,21 @@ button:disabled {
   transform: scale(.96);
 }
 
+.year-next-button {
+  animation: fadeInNext .8s ease both;
+}
+
+@keyframes fadeInNext {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .celebration-text {
   margin-top: 30px;
   font-size: 16px;
@@ -210,6 +224,8 @@ button:disabled {
   bottom: 24px;
   font-size: 9px;
 }
+
+/* พลุ: เล่นต่อเนื่องตลอดหน้าแรกหลังเลข 7 ปรากฏ */
 
 .fireworks {
   position: absolute;
@@ -231,33 +247,74 @@ button:disabled {
     transparent 1.2deg 25deg
   );
   filter: drop-shadow(0 0 5px #e9a0c1);
-  mask-image: radial-gradient(circle, transparent 0 7%, #000 12% 75%, transparent 80%);
+  mask-image: radial-gradient(
+    circle,
+    transparent 0 7%,
+    #000 12% 75%,
+    transparent 80%
+  );
+  animation: fireworkBurst 2.2s ease-out infinite;
+  will-change: transform, opacity;
 }
 
-.firework-one { top: 16%; left: 8%; }
-.firework-two { top: 22%; right: 8%; background: repeating-conic-gradient(#c4a0d9 0deg 1deg, transparent 1deg 30deg); }
-.firework-three { top: 48%; left: 12%; background: repeating-conic-gradient(#e6c18b 0deg 1deg, transparent 1deg 27deg); }
-.firework-four { top: 44%; right: 10%; }
-.firework-five { top: 31%; left: 42%; }
-.firework-six { top: 65%; right: 37%; }
-
-.year-screen:has(.celebration-text) .firework {
-  animation: fireworkBurst 1.8s ease-out infinite;
+.firework-one {
+  top: 16%;
+  left: 8%;
+  animation-delay: 0s;
 }
 
-.firework-two { animation-delay: .35s; }
-.firework-three { animation-delay: .7s; }
-.firework-four { animation-delay: 1s; }
-.firework-five { animation-delay: .5s; }
-.firework-six { animation-delay: .9s; }
+.firework-two {
+  top: 22%;
+  right: 8%;
+  background: repeating-conic-gradient(
+    #c4a0d9 0deg 1deg,
+    transparent 1deg 30deg
+  );
+  animation-delay: .4s;
+}
+
+.firework-three {
+  top: 48%;
+  left: 12%;
+  background: repeating-conic-gradient(
+    #e6c18b 0deg 1deg,
+    transparent 1deg 27deg
+  );
+  animation-delay: .8s;
+}
+
+.firework-four {
+  top: 44%;
+  right: 10%;
+  animation-delay: 1.2s;
+}
+
+.firework-five {
+  top: 31%;
+  left: 42%;
+  animation-delay: .6s;
+}
+
+.firework-six {
+  top: 65%;
+  right: 37%;
+  animation-delay: 1s;
+}
 
 @keyframes fireworkBurst {
   0% {
     opacity: 0;
-    transform: scale(.15);
+    transform: scale(.15) rotate(0deg);
   }
-  18% { opacity: .75; }
-  55% { opacity: .55; }
+
+  15% {
+    opacity: .8;
+  }
+
+  55% {
+    opacity: .65;
+  }
+
   100% {
     opacity: 0;
     transform: scale(1.65) rotate(18deg);
@@ -338,10 +395,21 @@ button:disabled {
   overflow-wrap: break-word;
 }
 
-.letter-text-line:nth-child(1) { animation-delay: .25s; }
-.letter-text-line:nth-child(2) { animation-delay: .43s; }
-.letter-text-line:nth-child(3) { animation-delay: .61s; }
-.letter-text-line:nth-child(4) { animation-delay: .79s; }
+.letter-text-line:nth-child(1) {
+  animation-delay: .25s;
+}
+
+.letter-text-line:nth-child(2) {
+  animation-delay: .43s;
+}
+
+.letter-text-line:nth-child(3) {
+  animation-delay: .61s;
+}
+
+.letter-text-line:nth-child(4) {
+  animation-delay: .79s;
+}
 
 @keyframes lineReveal {
   to {
@@ -371,15 +439,6 @@ button:disabled {
   color: #bd83a5;
   font-size: 14px;
   font-weight: 600;
-}
-
-.back-button {
-  background: #fff;
-  color: #ad7395;
-  border: 1px solid #f0cadd;
-  box-shadow: none;
-  font-size: 13px;
-  margin-top: 15px;
 }
 
 .letter-next {
@@ -509,7 +568,7 @@ button:disabled {
   line-height: 1.5;
 }
 
-/* ช่องค้นหาและหมวดไพ่ */
+/* ช่องค้นหาและไพ่ */
 
 .deck-tools {
   width: 100%;
@@ -538,31 +597,6 @@ button:disabled {
   color: #bd9caf;
 }
 
-.category-list {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 3px 1px 10px;
-  scrollbar-width: thin;
-}
-
-.category-button {
-  flex: 0 0 auto;
-  border: 1px solid #ead2e2;
-  border-radius: 999px;
-  background: #fffafd;
-  color: #a47796;
-  padding: 9px 13px;
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-.category-button.active {
-  background: linear-gradient(135deg, #e9a9c8, #c9a9e9);
-  border-color: transparent;
-  color: #fff;
-}
-
 .deck-count {
   width: 100%;
   max-width: 850px;
@@ -583,7 +617,7 @@ button:disabled {
   line-height: 1.8;
 }
 
-/* ตารางไพ่ครบ 78 ใบ */
+/* ตารางไพ่ 15 ใบ */
 
 .full-deck {
   display: grid;
@@ -605,7 +639,10 @@ button:disabled {
   border-radius: 13px;
   background: #fff9fc;
   color: #95658e;
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
   overflow: hidden;
 }
 
@@ -870,7 +907,7 @@ button:disabled {
   font-size: 9px;
 }
 
-/* สรุปและข้อความจากเปา */
+/* สรุปคำทำนาย */
 
 .final-reading {
   background: linear-gradient(145deg, #f9eff8, #fff9f7);
@@ -931,13 +968,179 @@ button:disabled {
   margin: 25px auto 0;
 }
 
-.tarot-again {
+.tarot-finish {
   display: block;
-  margin: 18px auto 0;
+  margin: 16px auto 0;
+  background: linear-gradient(135deg, #d99aba, #b99cdb);
 }
 
-.tarot-back {
-  margin-top: 30px;
+/* หน้าสุดท้าย: เติมพลัง */
+
+.ending-screen {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 65px 22px 85px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 15% 15%, #fff 0, transparent 28%),
+    radial-gradient(circle at 85% 80%, #fbd9e9 0, transparent 35%),
+    linear-gradient(145deg, #fff4f9, #f2e6ff 55%, #fff0f6);
+}
+
+.ending-content {
+  width: 100%;
+  max-width: 540px;
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid #f1d8e8;
+  border-radius: 30px;
+  padding: 38px 27px;
+  box-shadow: 0 18px 50px #d9b4c344;
+  animation: endingAppear .9s ease both;
+}
+
+@keyframes endingAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ending-eyebrow {
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  color: #bd83a5;
+}
+
+.ending-icon {
+  font-size: 48px;
+  margin: 19px 0 12px;
+  animation: endingSparkle 2.5s ease-in-out infinite;
+}
+
+@keyframes endingSparkle {
+  0%, 100% {
+    transform: scale(1) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(5deg);
+  }
+}
+
+.ending-content h1 {
+  color: #a85e83;
+  font-size: clamp(29px, 8vw, 43px);
+  line-height: 1.15;
+  letter-spacing: 2px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.ending-content h1 span {
+  color: #c18ac5;
+}
+
+.ending-line {
+  width: 55px;
+  height: 2px;
+  border-radius: 5px;
+  background: #e8b5ce;
+  margin: 22px auto;
+}
+
+.ending-content h2 {
+  color: #a85e83;
+  font-size: clamp(21px, 5.5vw, 27px);
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.ending-content p {
+  color: #79586b;
+  font-size: 13px;
+  line-height: 2;
+  margin: 0 0 14px;
+}
+
+.ending-divider {
+  width: 45px;
+  height: 2px;
+  border-radius: 5px;
+  background: #d8b2d0;
+  margin: 25px auto;
+}
+
+.ending-final {
+  color: #b66d91;
+  font-size: clamp(17px, 4.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.ending-signature {
+  color: #bd83a5;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.ending-decoration {
+  position: absolute;
+  color: #d99bbb;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatDecoration 4s ease-in-out infinite;
+}
+
+.ending-star-one {
+  top: 12%;
+  left: 10%;
+  font-size: 28px;
+}
+
+.ending-star-two {
+  top: 23%;
+  right: 9%;
+  font-size: 35px;
+  animation-delay: .8s;
+}
+
+.ending-star-three {
+  bottom: 20%;
+  left: 8%;
+  font-size: 27px;
+  animation-delay: 1.2s;
+}
+
+.ending-star-four {
+  bottom: 13%;
+  right: 10%;
+  font-size: 32px;
+  animation-delay: .5s;
+}
+
+@keyframes floatDecoration {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+    opacity: .65;
+  }
+  50% {
+    transform: translateY(-12px) rotate(12deg);
+    opacity: 1;
+  }
 }
 
 /* เอฟเฟกต์ทั่วไป */
@@ -1037,6 +1240,20 @@ button:disabled {
   .final-reading {
     padding: 23px 18px;
   }
+
+  .ending-screen {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .ending-content {
+    padding: 32px 20px;
+    border-radius: 25px;
+  }
+
+  .ending-content p {
+    font-size: 12px;
+  }
 }
 
 @media (min-width: 650px) {
@@ -1053,7 +1270,7 @@ button:disabled {
 
 @media (min-width: 950px) {
   .full-deck {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -1066,19 +1283,5 @@ button:disabled {
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
-  }
-}
-.year-next-button {
-  animation: fadeInNext 0.8s ease both;
-}
-
-@keyframes fadeInNext {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }

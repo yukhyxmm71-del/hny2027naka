@@ -16,9 +16,17 @@ body {
   color: #754c65;
 }
 
-button {
+button,
+input {
   font-family: inherit;
+}
+
+button {
   cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 .app {
@@ -31,9 +39,17 @@ button {
     linear-gradient(145deg, #fff5f9, #f5eaff 55%, #fff0f6);
 }
 
-/* =========================
-   หน้าแรก
-========================= */
+.top-label,
+.bottom-label,
+.letter-top,
+.tarot-top {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #bd83a5;
+  font-weight: 600;
+}
+
+/* หน้าแรก */
 
 .year-screen {
   min-height: 100vh;
@@ -45,15 +61,6 @@ button {
   text-align: center;
   padding: 35px 20px 55px;
   isolation: isolate;
-}
-
-.top-label,
-.bottom-label,
-.letter-top {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: #bd83a5;
-  font-weight: 600;
 }
 
 .top-label {
@@ -78,8 +85,6 @@ button {
   margin: 0;
 }
 
-/* ตัวเลขปี */
-
 .year-display {
   position: relative;
   display: flex;
@@ -91,9 +96,7 @@ button {
   letter-spacing: -8px;
   margin: 38px 0 12px;
   color: #d987b0;
-  text-shadow:
-    0 8px 0 #f7d8e8,
-    0 14px 25px #d9a6c477;
+  text-shadow: 0 8px 0 #f7d8e8, 0 14px 25px #d9a6c477;
   z-index: 2;
 }
 
@@ -108,7 +111,6 @@ button {
   height: 1em;
   flex: 0 0 .62em;
   overflow: hidden;
-  vertical-align: bottom;
 }
 
 .digit {
@@ -118,7 +120,6 @@ button {
   align-items: center;
   justify-content: center;
   letter-spacing: 0;
-  will-change: transform, opacity;
 }
 
 .digit-six {
@@ -142,24 +143,14 @@ button {
 }
 
 @keyframes sixOut {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
+  to {
     opacity: 0;
     transform: translateY(110%);
   }
 }
 
 @keyframes sevenIn {
-  0% {
-    opacity: 0;
-    transform: translateY(-110%);
-  }
-
-  100% {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
@@ -180,19 +171,24 @@ button {
   border-radius: 999px;
   background: linear-gradient(135deg, #e9a9c8, #c9a9e9);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  padding: 15px 34px;
+  padding: 14px 30px;
   box-shadow: 0 8px 22px #d7a6c766;
-  margin-top: 32px;
+  margin-top: 25px;
   transition: transform .25s ease, box-shadow .25s ease;
   z-index: 5;
 }
 
 .main-button:hover,
 .back-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 26px #d7a6c788;
+  transform: translateY(-2px);
+}
+
+.main-button:disabled {
+  opacity: .4;
+  box-shadow: none;
+  transform: none;
 }
 
 .main-button:active,
@@ -215,8 +211,6 @@ button {
   font-size: 9px;
 }
 
-/* พลุ */
-
 .fireworks {
   position: absolute;
   inset: 0;
@@ -237,133 +231,40 @@ button {
     transparent 1.2deg 25deg
   );
   filter: drop-shadow(0 0 5px #e9a0c1);
-  -webkit-mask-image: radial-gradient(
-    circle,
-    transparent 0 7%,
-    #000 12% 75%,
-    transparent 80%
-  );
-  mask-image: radial-gradient(
-    circle,
-    transparent 0 7%,
-    #000 12% 75%,
-    transparent 80%
-  );
+  mask-image: radial-gradient(circle, transparent 0 7%, #000 12% 75%, transparent 80%);
 }
 
-.firework-one {
-  top: 16%;
-  left: 8%;
-  width: 95px;
-  height: 95px;
-}
-
-.firework-two {
-  top: 22%;
-  right: 8%;
-  width: 120px;
-  height: 120px;
-  background: repeating-conic-gradient(
-    from 12deg,
-    #c4a0d9 0deg 1.2deg,
-    transparent 1.2deg 30deg
-  );
-  filter: drop-shadow(0 0 5px #c4a0d9);
-}
-
-.firework-three {
-  top: 48%;
-  left: 12%;
-  width: 115px;
-  height: 115px;
-  background: repeating-conic-gradient(
-    from 4deg,
-    #e6c18b 0deg 1.2deg,
-    transparent 1.2deg 27deg
-  );
-  filter: drop-shadow(0 0 5px #e6c18b);
-}
-
-.firework-four {
-  top: 44%;
-  right: 10%;
-  width: 90px;
-  height: 90px;
-}
-
-.firework-five {
-  top: 31%;
-  left: 42%;
-  width: 75px;
-  height: 75px;
-  background: repeating-conic-gradient(
-    from 8deg,
-    #d7a9d9 0deg 1.2deg,
-    transparent 1.2deg 32deg
-  );
-  filter: drop-shadow(0 0 5px #d7a9d9);
-}
-
-.firework-six {
-  top: 65%;
-  right: 37%;
-  width: 100px;
-  height: 100px;
-  background: repeating-conic-gradient(
-    from 15deg,
-    #e6b6c9 0deg 1.2deg,
-    transparent 1.2deg 28deg
-  );
-  filter: drop-shadow(0 0 5px #e6b6c9);
-}
+.firework-one { top: 16%; left: 8%; }
+.firework-two { top: 22%; right: 8%; background: repeating-conic-gradient(#c4a0d9 0deg 1deg, transparent 1deg 30deg); }
+.firework-three { top: 48%; left: 12%; background: repeating-conic-gradient(#e6c18b 0deg 1deg, transparent 1deg 27deg); }
+.firework-four { top: 44%; right: 10%; }
+.firework-five { top: 31%; left: 42%; }
+.firework-six { top: 65%; right: 37%; }
 
 .year-screen:has(.celebration-text) .firework {
   animation: fireworkBurst 1.8s ease-out infinite;
 }
 
-.year-screen:has(.celebration-text) .firework-two {
-  animation-delay: .35s;
-}
-
-.year-screen:has(.celebration-text) .firework-three {
-  animation-delay: .7s;
-}
-
-.year-screen:has(.celebration-text) .firework-four {
-  animation-delay: 1s;
-}
-
-.year-screen:has(.celebration-text) .firework-five {
-  animation-delay: .5s;
-}
-
-.year-screen:has(.celebration-text) .firework-six {
-  animation-delay: .9s;
-}
+.firework-two { animation-delay: .35s; }
+.firework-three { animation-delay: .7s; }
+.firework-four { animation-delay: 1s; }
+.firework-five { animation-delay: .5s; }
+.firework-six { animation-delay: .9s; }
 
 @keyframes fireworkBurst {
   0% {
     opacity: 0;
-    transform: scale(.15) rotate(0deg);
+    transform: scale(.15);
   }
-
-  18% {
-    opacity: .75;
-  }
-
-  55% {
-    opacity: .55;
-  }
-
+  18% { opacity: .75; }
+  55% { opacity: .55; }
   100% {
     opacity: 0;
     transform: scale(1.65) rotate(18deg);
   }
 }
 
-/* =========================
-   หน้าจดหมาย
-========================= */
+/* หน้าจดหมาย */
 
 .letter-screen {
   min-height: 100vh;
@@ -385,9 +286,7 @@ button {
   border: 1px solid #f3dce8;
   border-radius: 25px;
   padding: 32px 28px;
-  box-shadow:
-    0 15px 45px #d9b4c344,
-    inset 0 0 30px #fff5f9;
+  box-shadow: 0 15px 45px #d9b4c344, inset 0 0 30px #fff5f9;
 }
 
 .letter-date {
@@ -439,28 +338,12 @@ button {
   overflow-wrap: break-word;
 }
 
-.letter-text-line:nth-child(1) {
-  animation-delay: .25s;
-}
-
-.letter-text-line:nth-child(2) {
-  animation-delay: .43s;
-}
-
-.letter-text-line:nth-child(3) {
-  animation-delay: .61s;
-}
-
-.letter-text-line:nth-child(4) {
-  animation-delay: .79s;
-}
+.letter-text-line:nth-child(1) { animation-delay: .25s; }
+.letter-text-line:nth-child(2) { animation-delay: .43s; }
+.letter-text-line:nth-child(3) { animation-delay: .61s; }
+.letter-text-line:nth-child(4) { animation-delay: .79s; }
 
 @keyframes lineReveal {
-  from {
-    opacity: 0;
-    transform: translateY(9px);
-  }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -490,10 +373,6 @@ button {
   font-weight: 600;
 }
 
-.letter-next {
-  margin-top: 28px;
-}
-
 .back-button {
   background: #fff;
   color: #ad7395;
@@ -503,13 +382,15 @@ button {
   margin-top: 15px;
 }
 
-/* =========================
-   หน้าไพ่ทาโรต์
-========================= */
+.letter-next {
+  margin-top: 28px;
+}
+
+/* หน้า Tarot */
 
 .tarot-screen {
   min-height: 100vh;
-  padding: 40px 18px 85px;
+  padding: 40px 16px 85px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -517,12 +398,8 @@ button {
 }
 
 .tarot-top {
-  color: #bd83a5;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2.5px;
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 .tarot-heading {
@@ -555,7 +432,7 @@ button {
 
 .tarot-instruction {
   text-align: center;
-  margin: 35px 0 25px;
+  margin: 32px 0 22px;
 }
 
 .tarot-star {
@@ -564,7 +441,7 @@ button {
 }
 
 .tarot-instruction h2 {
-  font-size: 19px;
+  font-size: 18px;
   color: #986b91;
   margin: 8px 0;
 }
@@ -576,175 +453,262 @@ button {
   margin: 0;
 }
 
-/* ไพ่ 3 ใบ */
+/* ช่องแสดงลำดับไพ่ที่เลือก */
 
-.tarot-cards {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(9px, 3vw, 20px);
+.selection-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
   width: 100%;
-  max-width: 460px;
-  perspective: 1000px;
+  max-width: 620px;
+  margin: 5px auto 25px;
 }
 
-.tarot-card {
-  width: min(29vw, 125px);
-  max-width: 125px;
-  height: clamp(165px, 48vw, 195px);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  perspective: 900px;
-  flex: 1;
-  min-width: 0;
-}
-
-.tarot-card-inner {
+.selection-slot {
   position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform .8s cubic-bezier(.2, .75, .25, 1);
-}
-
-.tarot-card.is-open .tarot-card-inner {
-  transform: rotateY(180deg);
-}
-
-.tarot-card-back,
-.tarot-card-front {
-  position: absolute;
-  inset: 0;
+  min-height: 112px;
+  background: #fff9fc;
+  border: 1px dashed #e6c5d9;
+  border-radius: 15px;
+  padding: 15px 7px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  border-radius: 13px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
+  text-align: center;
+  gap: 5px;
 }
 
-.tarot-card-back {
-  background:
-    radial-gradient(circle at center, #fff5fc 0, transparent 40%),
-    linear-gradient(145deg, #d9b8df, #bd91c9 55%, #e9bfd6);
-  border: 4px double #fff2fb;
-  box-shadow:
-    0 9px 20px #9f77a344,
-    inset 0 0 0 5px #ffffff25;
-  color: #fff8ff;
+.selection-slot.has-card {
+  background: #fff0f7;
+  border: 1px solid #d78bb2;
+  box-shadow: 0 5px 15px #d9a6c433;
 }
 
-.tarot-card-back::before {
-  content: "";
+.slot-number {
   position: absolute;
-  inset: 8px;
-  border: 1px solid #fff8ff9c;
-  border-radius: 8px;
+  top: 7px;
+  left: 9px;
+  font-size: 9px;
+  color: #c18aa5;
 }
 
-.tarot-card-back::after {
-  content: "";
-  position: absolute;
-  width: 75%;
-  height: 75%;
-  border: 1px solid #fff8ff66;
-  transform: rotate(45deg);
+.slot-icon {
+  color: #c18aa5;
+  font-size: 19px;
 }
 
-.card-corner {
-  position: absolute;
-  top: 14px;
+.selection-slot strong {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #95658e;
+}
+
+.selection-slot small {
+  font-size: 10px;
+  color: #b17d9d;
+  line-height: 1.5;
+}
+
+/* ช่องค้นหาและหมวดไพ่ */
+
+.deck-tools {
+  width: 100%;
+  max-width: 850px;
+}
+
+.tarot-search {
+  display: block;
+  width: 100%;
+  padding: 13px 17px;
+  border: 1px solid #ead2e2;
+  border-radius: 999px;
+  background: #fffafd;
+  color: #754c65;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 13px;
+}
+
+.tarot-search:focus {
+  border-color: #cb91b5;
+  box-shadow: 0 0 0 3px #e9c5dc55;
+}
+
+.tarot-search::placeholder {
+  color: #bd9caf;
+}
+
+.category-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 3px 1px 10px;
+  scrollbar-width: thin;
+}
+
+.category-button {
+  flex: 0 0 auto;
+  border: 1px solid #ead2e2;
+  border-radius: 999px;
+  background: #fffafd;
+  color: #a47796;
+  padding: 9px 13px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.category-button.active {
+  background: linear-gradient(135deg, #e9a9c8, #c9a9e9);
+  border-color: transparent;
+  color: #fff;
+}
+
+.deck-count {
+  width: 100%;
+  max-width: 850px;
+  color: #a987a0;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.loading-message,
+.error-message {
+  text-align: center;
+  color: #a47796;
+  padding: 35px 15px;
   font-size: 13px;
 }
 
-.card-moon {
-  font-family: Georgia, serif;
-  font-size: 55px;
-  line-height: 1;
-  z-index: 1;
-  text-shadow: 0 3px 10px #956caa55;
+.error-message p {
+  line-height: 1.8;
 }
 
-.card-ornament {
-  font-size: 22px;
-  margin-top: 9px;
-  z-index: 1;
+/* ตารางไพ่ครบ 78 ใบ */
+
+.full-deck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px 10px;
+  width: 100%;
+  max-width: 850px;
+  margin: 5px auto 25px;
 }
 
-.card-number {
+.deck-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 5px;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  background: #fff9fc;
+  color: #95658e;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  overflow: hidden;
+}
+
+.deck-card:active {
+  transform: scale(.97);
+}
+
+.deck-card.selected {
+  border-color: #df8db8;
+  background: #fff0f7;
+  box-shadow: 0 5px 16px #d9a6c455;
+}
+
+.deck-card:disabled {
+  opacity: .48;
+}
+
+.deck-image-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #f5e8ef;
+  aspect-ratio: 300 / 527;
+}
+
+.deck-image-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selection-badge {
   position: absolute;
-  bottom: 12px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  z-index: 1;
-}
-
-.tarot-card:nth-child(2) .tarot-card-back {
-  background:
-    radial-gradient(circle at center, #fff8f0 0, transparent 40%),
-    linear-gradient(145deg, #e7c7d6, #d6a5c0 55%, #f0d9e6);
-}
-
-.tarot-card:nth-child(3) .tarot-card-back {
-  background:
-    radial-gradient(circle at center, #fff8ff 0, transparent 40%),
-    linear-gradient(145deg, #c9b8e6, #a997ce 55%, #e2c7e4);
-}
-
-.tarot-card-front {
-  transform: rotateY(180deg);
-  background: linear-gradient(150deg, #fffaf5, #f8e9f4);
-  border: 3px double #d8b2d0;
-  color: #94668d;
-  padding: 9px;
-  box-shadow: 0 8px 20px #9f77a344;
-}
-
-.tarot-front-symbol {
-  font-family: Georgia, serif;
-  font-size: 28px;
-  margin-bottom: 10px;
-}
-
-.tarot-front-star {
-  font-size: 21px;
-  color: #c89bc4;
-  margin-bottom: 12px;
-}
-
-.tarot-front-name {
-  font-size: 9px;
+  top: 6px;
+  right: 6px;
+  width: 27px;
+  height: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d978a9;
+  color: #fff;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 1px;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 7px #7b456455;
+}
+
+.deck-card-name {
+  display: block;
+  width: 100%;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.deck-card-thai {
+  display: block;
+  width: 100%;
+  color: #b17d9d;
+  font-size: 10px;
   line-height: 1.5;
-  text-align: center;
+  margin: 3px 0 4px;
 }
 
-.tarot-front-caption {
-  position: absolute;
-  bottom: 12px;
-  font-size: 7px;
-  letter-spacing: 1px;
-  color: #b48aab;
+/* ปุ่มยืนยันการเลือก */
+
+.selection-footer {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 17px 15px 20px;
+  background: #fff9fc;
+  border: 1px solid #f0d8e6;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px #d9b4c333;
 }
 
-.tarot-progress {
-  color: #a785a0;
-  font-size: 11px;
-  letter-spacing: 1px;
-  margin: 20px 0 0;
+.selection-footer p {
+  margin: 0;
+  font-size: 12px;
+  color: #a47796;
 }
 
-/* ผลการเปิดไพ่ */
+.selection-footer .main-button {
+  width: 100%;
+  max-width: 290px;
+}
+
+/* ผลคำทำนาย */
 
 .tarot-results {
   width: 100%;
-  max-width: 570px;
-  margin-top: 40px;
+  max-width: 600px;
+  margin-top: 35px;
   animation: fadeIn .6s ease both;
 }
 
@@ -776,106 +740,134 @@ button {
   background: linear-gradient(145deg, #fffefa, #fff7fc);
   border: 1px solid #ead7e7;
   border-radius: 20px;
-  padding: 23px 21px;
+  padding: 22px 19px;
   margin-bottom: 20px;
   box-shadow: 0 10px 28px #d9b4c333;
   animation: fadeIn .5s ease both;
 }
 
-.reading-card-top {
+.reading-position {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #f0dfeb;
 }
 
-.reading-number {
-  color: #bd91b9;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 2px;
-}
-
-.reading-symbol {
-  width: 38px;
-  height: 38px;
-  border: 1px solid #e6c9df;
+.reading-position > span {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #b48ab0;
-  font-family: Georgia, serif;
-  font-size: 17px;
+  color: #b47ba1;
+  background: #f8eaf3;
+  font-size: 20px;
+}
+
+.reading-position small {
+  color: #bd91b9;
+  font-size: 10px;
+}
+
+.reading-position h2 {
+  color: #95658e;
+  font-size: 15px;
+  margin: 2px 0;
+}
+
+.reading-position p {
+  color: #a1849b;
+  font-size: 10px;
+  margin: 0;
+}
+
+.reading-card-content {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  margin: 18px 0;
+}
+
+.reading-image {
+  width: 105px;
+  height: auto;
+  aspect-ratio: 300 / 527;
+  object-fit: cover;
+  border-radius: 9px;
+  box-shadow: 0 5px 15px #9f77a344;
+}
+
+.reading-details {
+  min-width: 0;
 }
 
 .reading-name {
   font-family: Georgia, serif;
-  font-size: 27px;
+  font-size: 22px;
   color: #986a91;
-  margin-top: 10px;
+  overflow-wrap: anywhere;
 }
 
-.reading-english {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #c09ab8;
-  margin-top: 3px;
+.reading-thai {
+  font-size: 14px;
+  color: #a16f99;
+  margin-top: 5px;
 }
 
-.reading-meaning {
+.reading-suit {
   display: inline-block;
   color: #986b91;
   background: #f7eaf4;
-  padding: 7px 12px;
+  padding: 6px 11px;
   border-radius: 20px;
-  font-size: 11px;
-  margin-top: 14px;
+  font-size: 10px;
+  margin-top: 10px;
 }
 
 .reading-divider {
   height: 1px;
   background: #efdfeb;
-  margin: 20px 0;
+  margin: 18px 0;
 }
 
 .reading-card h3 {
-  font-size: 14px;
+  font-size: 13px;
   color: #986b91;
-  margin: 0 0 8px;
+  margin: 18px 0 7px;
 }
 
 .reading-card > p {
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.95;
   color: #795f75;
   margin: 0;
 }
 
-.reading-topics {
-  margin-top: 18px;
+.reading-card .original-meaning {
+  padding: 12px;
+  border-radius: 12px;
+  background: #fbf0f7;
+  color: #8b6b82;
+  font-family: Georgia, serif;
+  line-height: 1.7;
+}
+
+.keyword-list {
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 17px;
 }
 
-.reading-topics > div {
-  padding-top: 13px;
-  border-top: 1px solid #f2e5ef;
-}
-
-.reading-topics strong {
-  display: block;
-  color: #a16f99;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 5px;
-}
-
-.reading-topics p {
-  font-size: 12px;
-  line-height: 1.9;
-  color: #806a7c;
-  margin: 0;
+.keyword-list span {
+  background: #f6eaf3;
+  color: #a47796;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 9px;
 }
 
 /* สรุปและข้อความจากเปา */
@@ -955,16 +947,13 @@ button {
     opacity: 0;
     transform: translateY(10px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* =========================
-   รองรับมือถือ
-========================= */
+/* หน้าจอขนาดเล็ก */
 
 @media (max-width: 420px) {
   .year-screen {
@@ -995,8 +984,8 @@ button {
   }
 
   .tarot-screen {
-    padding-left: 13px;
-    padding-right: 13px;
+    padding-left: 12px;
+    padding-right: 12px;
   }
 
   .tarot-top {
@@ -1004,21 +993,45 @@ button {
     letter-spacing: 2px;
   }
 
-  .tarot-card {
-    height: 170px;
+  .full-deck {
+    gap: 12px 7px;
   }
 
-  .tarot-card-back,
-  .tarot-card-front {
-    border-radius: 11px;
+  .deck-card {
+    padding: 4px;
+    border-radius: 10px;
   }
 
-  .card-moon {
-    font-size: 45px;
+  .deck-card-name {
+    font-size: 9px;
+  }
+
+  .deck-card-thai {
+    font-size: 9px;
+  }
+
+  .selection-slot {
+    min-height: 108px;
+  }
+
+  .selection-slot strong {
+    font-size: 9px;
+  }
+
+  .selection-slot small {
+    font-size: 9px;
   }
 
   .reading-card {
-    padding: 20px 17px;
+    padding: 19px 16px;
+  }
+
+  .reading-image {
+    width: 90px;
+  }
+
+  .reading-name {
+    font-size: 19px;
   }
 
   .final-reading {
@@ -1026,21 +1039,21 @@ button {
   }
 }
 
-@media (max-width: 350px) {
-  .tarot-cards {
-    gap: 7px;
+@media (min-width: 650px) {
+  .full-deck {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px 13px;
   }
 
-  .tarot-card {
-    height: 150px;
+  .deck-card-name,
+  .deck-card-thai {
+    font-size: 11px;
   }
+}
 
-  .tarot-front-name {
-    font-size: 8px;
-  }
-
-  .reading-name {
-    font-size: 23px;
+@media (min-width: 950px) {
+  .full-deck {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
 }
 
